@@ -1,0 +1,20 @@
+body {
+    display: flex;
+    justify-content: center;
+    flex-flow: column wrap;
+    align-items: center;
+}
+
+h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.calcBody {
+    display:flex;
+    flex-flow:column wrap;
+    width: 300px;
+    height: 400px;
+    background-color:lightgray;
+}
