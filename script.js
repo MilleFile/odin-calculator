@@ -2,18 +2,26 @@ let firstOperand = 0;
 let operator;
 let secondOperand = 0;
 
-function add(a, b) {
+const additionFunc = function add(a, b) {
     return a+b;
 }
 
-function subtract(a, b) {
+const subtractionFunc = function subtract(a, b) {
     return a-b;
 }
 
-function multiply(a, b) {
+const multiplicationFunc = function multiply(a, b) {
     return a*b;
 }
 
-function divide(a, b) {
+const divisionFunc = function divide(a, b) {
     return a/b;
+}
+
+function negativeFunc(a) {
+    return a*(-1);
+}
+
+function operate(a, b, func) {
+    return func(a, b);
 }
