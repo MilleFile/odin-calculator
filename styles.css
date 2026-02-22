@@ -18,13 +18,27 @@ button {
     font-size: 25px;
 }
 
+#num {
+    background-color: lightslategray;
+    color: white;
+}
+
+#operator {
+    background-color: darkgoldenrod;
+    color: white;
+}
+
 .calcBody {
     display:flex;
     flex-flow:column wrap;
     justify-content: center;
     align-content: center;
-    padding: 15px;
+    padding: 10px;
+    background-clip: content-box;
+    box-shadow: inset 0 0 0 10px darkgray;
     background-color:lightgray;
+    border: 5px;
+    border-radius: 5px;
 }
 
 .calcDisplay {
@@ -33,5 +47,5 @@ button {
     padding-bottom: 15px;
     align-items: end;
     justify-content: end;
-    font-size: 25px;
+    font-size: 24px;
 }
