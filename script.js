@@ -1,8 +1,8 @@
-let firstOperand = 0;
+let firstOperand;
 let operator;
 let secondOperand;
-let lastAnswer = 0;
-
+let lastAnswer;
+let state = 1;
 let currentNum = "";
 
 const additionFunc = function add(a, b) {
@@ -18,7 +18,13 @@ const multiplicationFunc = function multiply(a, b) {
 };
 
 const divisionFunc = function divide(a, b) {
-    return a/b;
+    if (b === 0n) {
+        console.log("Really?");
+        return 0n;
+    }
+    else {
+        return a/b;
+    }
 };
 
 function negativeFunc(a) {
@@ -53,12 +59,17 @@ function operate(a, b, func) {
 // }
 
 function cancelFunc() {
-        operator = undefined;
+        operator = "yeah";
         firstOperand = 0;
         secondOperand = 0;
+        state = 1;
         currentNum = "0";
         calcScreen.textContent =  `${currentNum}`;
 };
+
+function answerFunc() {
+    currentNum = str(lastAnswer);
+}
 
 function constructNum(a, b) {
     if (a.length < 19 && a == "0") {
@@ -68,6 +79,7 @@ function constructNum(a, b) {
         return a+b;
     }
     else {
+        console.log("could it be?")
         return a;
     }
 };
@@ -78,6 +90,7 @@ const calcNums = document.querySelectorAll("#num");
 
 calcNums.forEach(element => {
     element.addEventListener('click', function () {
+        console.log(element.textContent);
         currentNum = constructNum(currentNum, element.textContent);
         calcScreen.textContent =  `${currentNum}`;
     })
@@ -94,4 +107,57 @@ negativeButton.addEventListener('click', function () {
     calcScreen.textContent =  `${currentNum}`;
 });
 
+const calcOperators = document.querySelectorAll("#operator");
 
+calcOperators.forEach(element => {
+    if (element.textContent == "=") {
+        element.addEventListener('click', function () {
+            if (operator != null && firstOperand != null) {
+                secondOperand = BigInt(currentNum);
+                lastAnswer = operate(firstOperand, secondOperand, operator);
+                console.log(operator);
+                currentNum = lastAnswer;
+                calcScreen.textContent =  `${currentNum}`;
+                state = 1
+            }
+            else {
+                console.log("YEP")
+            }
+        })
+    }
+    
+
+    else {
+        element.addEventListener('click', function () {
+            let currOperator;
+            if (element.textContent == "÷") {
+                currOperator = divisionFunc;
+            }
+            else if (element.textContent == "x") {
+                currOperator = multiplicationFunc;
+            }
+            else if (element.textContent == "-") {
+                currOperator = subtractionFunc;
+            }
+            else if (element.textContent == "+") {
+                currOperator = additionFunc;
+            }
+
+            if (state==1) {
+                operator = currOperator;
+                state = 2;
+                firstOperand = BigInt(currentNum);
+                currentNum = "0";
+            }
+            else {
+                secondOperand = BigInt(currentNum);
+                lastAnswer = operate(firstOperand, secondOperand, operator);
+                currentNum = lastAnswer;
+                calcScreen.textContent =  `${currentNum}`;
+                console.log("now set");
+                state = 1
+            }
+        })
+    }
+
+})
