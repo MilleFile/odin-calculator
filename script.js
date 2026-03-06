@@ -68,7 +68,7 @@ function cancelFunc() {
 
 function answerFunc() {
     currentNum = str(lastAnswer);
-}
+};
 
 function constructNum(a, b) {
     if (a.length < 20 && a == "0") {
@@ -169,7 +169,7 @@ calcOperators.forEach(element => {
         })
     }
 
-})
+});
 
 const decimalSelector = document.querySelector("#decimal");
 
@@ -177,6 +177,26 @@ decimalSelector.addEventListener('click', function () {
     if (decimalFlag && !(currentNum.includes("."))) {
         currentNum += ".";
         decimalFlag = false;
+    }
+    calcScreen.textContent = `${currentNum}`;
+});
+
+const backspaceSelector = document.querySelector('#backspace');
+
+backspaceSelector.addEventListener('click', function () {
+    let charErased = currentNum.slice(-1);
+    if (charErased == ".") {
+        decimalFlag = true;
+        currentNum = currentNum.slice(0, (currentNum.length-1))
+    }
+    else if (currentNum.length < 2) {
+        currentNum = "0"
+    }
+    else if (currentNum.length < 3 && currentNum[0] == "-") {
+        currentNum = "0"
+    }
+    else {
+        currentNum = currentNum.slice(0, (currentNum.length-1));
     }
     calcScreen.textContent = `${currentNum}`;
 })
