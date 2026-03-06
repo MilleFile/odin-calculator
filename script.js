@@ -5,6 +5,7 @@ let lastAnswer;
 let state = 1;
 let currentNum = "0";
 let completeCalc = 0;
+let freshResult = false;
 
 const additionFunc = function add(a, b) {
     return a+b;
@@ -92,7 +93,10 @@ const calcNums = document.querySelectorAll("#num");
 
 calcNums.forEach(element => {
     element.addEventListener('click', function () {
-        console.log(element.textContent);
+        if (freshResult) {
+            currentNum = "0";
+            freshResult = false;
+        }
         currentNum = constructNum(currentNum, element.textContent);
         calcScreen.textContent =  `${currentNum}`;
         completeCalc = 1;
@@ -156,10 +160,13 @@ calcOperators.forEach(element => {
                     lastAnswer = operate(firstOperand, secondOperand, operator);
                     currentNum = String(lastAnswer);
                     calcScreen.textContent =  `${currentNum}`;
-                    state = 1
+                    firstOperand = parseFloat(currentNum);
+                    state = 2
                     completeCalc = 0;
+                    freshResult = true;
                 }
             }
+            operator = currOperator;
         })
     }
 
