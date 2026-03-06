@@ -6,6 +6,7 @@ let state = 1;
 let currentNum = "0";
 let completeCalc = 0;
 let freshResult = false;
+let decimalFlag = true;
 
 const additionFunc = function add(a, b) {
     return a+b;
@@ -48,11 +49,6 @@ function negativeFunc(a) {
 function operate(a, b, func) {
     return func(a, b);
 };
-
-// function addDecimal(a) {
-//     to be completed
-//     return;
-// };
 
 // to be added
 // function percentFunc(a) {
@@ -126,6 +122,7 @@ calcOperators.forEach(element => {
                 calcScreen.textContent =  `${currentNum}`;
                 state = 1
                 completeCalc = 0;
+                decimalFlag = true;
             }
         })
     }
@@ -153,6 +150,7 @@ calcOperators.forEach(element => {
                 firstOperand = parseFloat(currentNum);
                 currentNum = "0";
                 completeCalc = 0;
+                decimalFlag = true;
             }
             else {
                 if (completeCalc != 0) {
@@ -164,10 +162,21 @@ calcOperators.forEach(element => {
                     state = 2
                     completeCalc = 0;
                     freshResult = true;
+                    decimalFlag = true;
                 }
             }
             operator = currOperator;
         })
     }
 
+})
+
+const decimalSelector = document.querySelector("#decimal");
+
+decimalSelector.addEventListener('click', function () {
+    if (decimalFlag && !(currentNum.includes("."))) {
+        currentNum += ".";
+        decimalFlag = false;
+    }
+    calcScreen.textContent = `${currentNum}`;
 })
