@@ -48,6 +48,10 @@ function operate(a, b, func) {
     return func(a, b);
 };
 
+function roundNum(a) {
+    return parseFloat(a.toFixed(10)).toString();
+}
+
 function cancelFunc() {
         operator = null;
         firstOperand = 0;
@@ -116,7 +120,7 @@ calcOperators.forEach(element => {
             if (operator != null && firstOperand != null && completeCalc) {
                 secondOperand = parseFloat(currentNum);
                 lastAnswer = operate(firstOperand, secondOperand, operator);
-                currentNum = String(lastAnswer);
+                currentNum = roundNum(lastAnswer);
                 calcScreen.textContent =  `${currentNum}`;
                 state = 1
                 completeCalc = false;
@@ -154,7 +158,7 @@ calcOperators.forEach(element => {
                 if (completeCalc) {
                     secondOperand = parseFloat(currentNum);
                     lastAnswer = operate(firstOperand, secondOperand, operator);
-                    currentNum = String(lastAnswer);
+                    currentNum = roundNum(lastAnswer);
                     calcScreen.textContent =  `${currentNum}`;
                     firstOperand = parseFloat(currentNum);
                     state = 2
