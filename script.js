@@ -4,7 +4,7 @@ let secondOperand;
 let lastAnswer;
 let state = 1;
 let currentNum = "0";
-let completeCalc = 0;
+let completeCalc = false;
 let freshResult = false;
 let decimalFlag = true;
 
@@ -44,17 +44,9 @@ function negativeFunc(a) {
     }
 };
 
-
-
 function operate(a, b, func) {
     return func(a, b);
 };
-
-// to be added
-// function percentFunc(a) {
-//     if (a != "0") {
-//     }
-// }
 
 function cancelFunc() {
         operator = null;
@@ -62,12 +54,18 @@ function cancelFunc() {
         secondOperand = 0;
         state = 1;
         currentNum = "0";
-        completeCalc = 0;
+        completeCalc = false;
         calcScreen.textContent =  `${currentNum}`;
 };
 
 function answerFunc() {
-    currentNum = str(lastAnswer);
+    if (lastAnswer != null) {
+        currentNum = String(lastAnswer);
+    }
+    if (currentNum.includes(".")) {
+        decimalFlag = false;
+    }
+    return
 };
 
 function constructNum(a, b) {
@@ -95,7 +93,7 @@ calcNums.forEach(element => {
         }
         currentNum = constructNum(currentNum, element.textContent);
         calcScreen.textContent =  `${currentNum}`;
-        completeCalc = 1;
+        completeCalc = true;
     })
 });
 
@@ -115,13 +113,13 @@ const calcOperators = document.querySelectorAll("#operator");
 calcOperators.forEach(element => {
     if (element.textContent == "=") {
         element.addEventListener('click', function () {
-            if (operator != null && firstOperand != null && completeCalc != 0) {
+            if (operator != null && firstOperand != null && completeCalc) {
                 secondOperand = parseFloat(currentNum);
                 lastAnswer = operate(firstOperand, secondOperand, operator);
                 currentNum = String(lastAnswer);
                 calcScreen.textContent =  `${currentNum}`;
                 state = 1
-                completeCalc = 0;
+                completeCalc = false;
                 decimalFlag = true;
             }
         })
@@ -149,11 +147,11 @@ calcOperators.forEach(element => {
                 state = 2;
                 firstOperand = parseFloat(currentNum);
                 currentNum = "0";
-                completeCalc = 0;
+                completeCalc = false;
                 decimalFlag = true;
             }
             else {
-                if (completeCalc != 0) {
+                if (completeCalc) {
                     secondOperand = parseFloat(currentNum);
                     lastAnswer = operate(firstOperand, secondOperand, operator);
                     currentNum = String(lastAnswer);
@@ -199,4 +197,12 @@ backspaceSelector.addEventListener('click', function () {
         currentNum = currentNum.slice(0, (currentNum.length-1));
     }
     calcScreen.textContent = `${currentNum}`;
-})
+});
+
+const answerButton = document.querySelector('#answer');
+
+answerButton.addEventListener('click', function () {
+    answerFunc();
+    completeCalc = true;
+    calcScreen.textContent = `${currentNum}`;
+});
