@@ -3,7 +3,8 @@ let operator;
 let secondOperand;
 let lastAnswer;
 let state = 1;
-let currentNum = "";
+let currentNum = "0";
+let completeCalc = 0;
 
 const additionFunc = function add(a, b) {
     return a+b;
@@ -18,9 +19,9 @@ const multiplicationFunc = function multiply(a, b) {
 };
 
 const divisionFunc = function divide(a, b) {
-    if (b === 0n) {
+    if (b === 0) {
         console.log("Really?");
-        return 0n;
+        return 0;
     }
     else {
         return a/b;
@@ -59,11 +60,12 @@ function operate(a, b, func) {
 // }
 
 function cancelFunc() {
-        operator = "yeah";
+        operator = null;
         firstOperand = 0;
         secondOperand = 0;
         state = 1;
         currentNum = "0";
+        completeCalc = 0;
         calcScreen.textContent =  `${currentNum}`;
 };
 
@@ -72,10 +74,10 @@ function answerFunc() {
 }
 
 function constructNum(a, b) {
-    if (a.length < 19 && a == "0") {
+    if (a.length < 20 && a == "0") {
         return b;
     }
-    else if (a.length < 19 && a != "0") {
+    else if (a.length < 20 && a != "0") {
         return a+b;
     }
     else {
@@ -93,6 +95,7 @@ calcNums.forEach(element => {
         console.log(element.textContent);
         currentNum = constructNum(currentNum, element.textContent);
         calcScreen.textContent =  `${currentNum}`;
+        completeCalc = 1;
     })
 });
 
@@ -112,16 +115,13 @@ const calcOperators = document.querySelectorAll("#operator");
 calcOperators.forEach(element => {
     if (element.textContent == "=") {
         element.addEventListener('click', function () {
-            if (operator != null && firstOperand != null) {
-                secondOperand = BigInt(currentNum);
+            if (operator != null && firstOperand != null && completeCalc != 0) {
+                secondOperand = parseFloat(currentNum);
                 lastAnswer = operate(firstOperand, secondOperand, operator);
-                console.log(operator);
-                currentNum = lastAnswer;
+                currentNum = String(lastAnswer);
                 calcScreen.textContent =  `${currentNum}`;
                 state = 1
-            }
-            else {
-                console.log("YEP")
+                completeCalc = 0;
             }
         })
     }
@@ -146,16 +146,19 @@ calcOperators.forEach(element => {
             if (state==1) {
                 operator = currOperator;
                 state = 2;
-                firstOperand = BigInt(currentNum);
+                firstOperand = parseFloat(currentNum);
                 currentNum = "0";
+                completeCalc = 0;
             }
             else {
-                secondOperand = BigInt(currentNum);
-                lastAnswer = operate(firstOperand, secondOperand, operator);
-                currentNum = lastAnswer;
-                calcScreen.textContent =  `${currentNum}`;
-                console.log("now set");
-                state = 1
+                if (completeCalc != 0) {
+                    secondOperand = parseFloat(currentNum);
+                    lastAnswer = operate(firstOperand, secondOperand, operator);
+                    currentNum = String(lastAnswer);
+                    calcScreen.textContent =  `${currentNum}`;
+                    state = 1
+                    completeCalc = 0;
+                }
             }
         })
     }
